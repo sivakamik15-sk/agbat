@@ -1,0 +1,4 @@
+ Place encrypt-creds.bat and encrypt-creds.ps1 in the <root>\Tools folder.
+- Run encrypt-creds.bat. It runs the PowerShell script, which encrypts the Consumer Key and Consumer Secret in clientcreds.json with AES-256, so they are no longer in plain text.
+- The script also creates the <root>\Keys folder with the encryption key file aes.key.
+- Apply NTFS permissions to the <root>\Keys folder and the clientcreds.json file, so that only named accounts, SYSTEM and local Administrators can access them. All other users are denied.
