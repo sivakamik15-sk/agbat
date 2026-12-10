@@ -1,0 +1,7 @@
+No Stored User Credentials: No user credentials are held in the load configuration. clientcreds.json replaces the stored username and password.
+- Credential Encryption: The encryption batch file calls the PowerShell script, which encrypts the Consumer Key and Consumer Secret in clientcreds.json with AES-256, so they are no longer in plain text.
+- Key Folder: The script creates the <root>\Keys folder with the key file aes.key, which is used to encrypt and decrypt the values.
+- Restricted Access: NTFS permissions allow only named accounts, SYSTEM and local Administrators to access the Keys folder and clientcreds.json.
+- Data Load Process: When the job runs, it uses aes.key to decrypt the values in memory and sends them over HTTPS to the External Client App. Salesforce returns an access token, which is passed to sf org login access-token, and the data is then loaded into Salesforce.
+- No Interactive Login: No browser or user login is required.
+- Run As User: Every record inserted, updated or deleted by the load is created and audited against the Run As user(datamanagement.user@nationallife.com), and the load can only access objects and fields that user is permitted to see.
